@@ -25,6 +25,7 @@
     <nav>
       <ul>
         <li><a href="#ferramenta">Conversor</a></li>
+        <li><a href="#historico">Histórico</a></li>
         <li><a href="#como-funciona">Como funciona</a></li>
       </ul>
     </nav>
@@ -58,11 +59,22 @@
         </div>
         <button type="submit">Converter</button>
       </form>
+      <div id="favoritas">
+        <h3>Moedas favoritas</h3>
+        <ul id="favoritas-lista"></ul>
+      </div>
       <div id="resultado" aria-live="polite">
         <h3>Resultado</h3>
         <p>Carregando cotações…</p>
       </div>
       <p id="status" aria-live="polite"><small>Fontes: SGS do Banco Central (api.bcb.gov.br, sem chave) + CoinGecko keyless (api.coingecko.com, sem chave).</small></p>
+    </section>
+
+    <section id="historico">
+      <h2>Histórico</h2>
+      <p id="historico-vazio">Nenhuma conversão ainda. Clique em Converter para registrar.</p>
+      <ol id="historico-lista"></ol>
+      <button type="button" id="historico-limpar" hidden>Limpar histórico</button>
     </section>
 
     <section id="anuncio" aria-label="Espaço publicitário">
@@ -77,6 +89,7 @@
         <li>Digite o valor</li>
         <li>Escolha a moeda de origem e de destino</li>
         <li>Clique em Converter e veja o resultado em segundos</li>
+        <li>Favorite moedas e reveja conversões anteriores: tudo fica salvo neste navegador</li>
       </ol>
       <h3>Moedas suportadas</h3>
       <ul>

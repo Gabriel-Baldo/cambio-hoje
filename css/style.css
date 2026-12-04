@@ -7,6 +7,7 @@ body {
   font-size: 16px;
   text-align: center;
 }
+[hidden] { display: none; }
 a { color: #0000ee; }
 a:visited { color: #551a8b; }
 header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 12px; }
@@ -94,6 +95,32 @@ button:active {
   color: #006400;
   margin: 4px 0;
 }
+#favoritas h3 {
+  font-family: "Times New Roman", Times, serif;
+  color: #000080;
+  margin: 12px 0 4px;
+}
+#favoritas-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#favoritas-lista button { padding: 6px 12px; }
+#favoritas-lista button[aria-pressed="true"] { background: #ffff00; }
+#historico-lista { list-style: none; padding: 0; margin: 0 0 8px; }
+#historico-lista li { margin-bottom: 6px; }
+#historico-lista button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-weight: normal;
+  padding: 6px 8px;
+}
+#historico-lista span { font-weight: bold; }
+#historico-lista small { display: block; color: #404040; }
 #status { font-size: 13px; color: #404040; }
 .anuncio-box {
   max-width: 300px;
