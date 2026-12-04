@@ -11,6 +11,10 @@ Serviço web da disciplina **Programação para Web 1 (UTFPR)**: conversor com c
 - **APIs:** PTAX/SGS do Banco Central (`api.bcb.gov.br`, sem chave, com CORS) + CoinGecko keyless (`api.coingecko.com`, sem chave, com CORS)
 - **Layout exigido:** HEADER / FERRAMENTA / ANÚNCIO 300x250 / instruções / FOOTER com link pro site pessoal
 
+## Versão React (Projeto final)
+
+A refatoração para React está em [`react/`](react/README.md), com a comparação em relação a esta versão em JavaScript puro.
+
 ## Rodar com Docker (recomendado)
 
 ```bash
