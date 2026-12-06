@@ -1,4 +1,6 @@
-# Câmbio Hoje — Conversor BRL ⇄ USD/EUR/BTC
+# Câmbio Hoje — versão em JavaScript puro (Projeto 2)
+
+> Esta pasta guarda a versão original em HTML + CSS + JavaScript puro, mantida só para comparação com a refatoração em React que está na raiz do repositório (ver o `README.md` da raiz). Os comandos abaixo valem dentro de `legacy/`.
 
 Serviço web da disciplina **Programação para Web 1 (UTFPR)**: conversor com cotação viva, 100% front estático (HTML + CSS + JS puro, sem back-end próprio).
 
@@ -10,10 +12,6 @@ Serviço web da disciplina **Programação para Web 1 (UTFPR)**: conversor com c
 
 - **APIs:** PTAX/SGS do Banco Central (`api.bcb.gov.br`, sem chave, com CORS) + CoinGecko keyless (`api.coingecko.com`, sem chave, com CORS)
 - **Layout exigido:** HEADER / FERRAMENTA / ANÚNCIO 300x250 / instruções / FOOTER com link pro site pessoal
-
-## Versão React (Projeto final)
-
-A refatoração para React está em [`react/`](react/README.md), com a comparação em relação a esta versão em JavaScript puro.
 
 ## Rodar com Docker (recomendado)
 
@@ -28,10 +26,6 @@ docker compose up --build
 python3 -m http.server 8080
 # http://localhost:8080
 ```
-
-## Publicação (GitHub Pages)
-
-Settings → Pages → Deploy from branch → `main` /root. O `index.html` está na raiz de propósito.
 
 ## Evolução (7 incrementos do Projeto 2)
 
