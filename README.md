@@ -1,6 +1,6 @@
 # Câmbio Hoje — versão React (Projeto final)
 
-Refatoração do serviço do Projeto 2 (conversor BRL, USD, EUR e BTC em JavaScript puro) para **React**, disciplina **Programação para Web 1 (UTFPR)**. A versão em JavaScript puro continua na raiz do repositório (`index.html`, `js/`, `css/`) para comparação.
+Refatoração do serviço do Projeto 2 (conversor BRL, USD, EUR e BTC em JavaScript puro) para **React**, disciplina **Programação para Web 1 (UTFPR)**. A versão em JavaScript puro (`index.html`, `js/`, `css/`) foi mantida em [`legacy/`](legacy/README.md) para comparação.
 
 - **Aplicação publicada:** https://gabriel-baldo.github.io/cambio-hoje/ (disponível depois do deploy; ver "Publicação")
 - **Repositório:** https://github.com/Gabriel-Baldo/cambio-hoje
@@ -8,7 +8,6 @@ Refatoração do serviço do Projeto 2 (conversor BRL, USD, EUR e BTC em JavaScr
 ## Rodar
 
 ```bash
-cd react
 npm install
 npm run dev
 npm test
@@ -20,7 +19,7 @@ npm run preview
 
 | # | Incremento | Onde |
 |---|---|---|
-| 1 | Migração para React | Vite + React em `react/`; mesmo visual e mesmas funções do original |
+| 1 | Migração para React | Vite + React na raiz do repositório; mesmo visual e mesmas funções do original |
 | 2 | Componentização | `src/components/`: `Secao`, `Campo`, `SeletorMoeda`, `Opcoes` (genéricos); `FormularioConversao`, `Resultado`, `ListaFavoritas`, `Historico`, `Cabecalho`, `Rodape`, `Anuncio`, `StatusCotacoes` |
 | 3 | Estado | `useState` em `context/ConversorContext.jsx` (entrada, favoritas, histórico, cotações); o resultado é derivado no render por `lib/conversao.js#calcular`; nenhum `document.getElementById` |
 | 4 | Efeitos e ciclo de vida | `hooks/useCotacoes.js` (carrega ao montar, cancela com `AbortController`), `hooks/useLocalStorage.js` (persiste a cada mudança), `hooks/useVisitas.js` (conta uma vez, mesmo em StrictMode) |
@@ -31,7 +30,7 @@ npm run preview
 ## Estrutura
 
 ```
-react/src
+src
 ├── config/      moedas, fontes das APIs, constantes, rotas, textos
 ├── lib/         funções puras (conversão, formatação, histórico, favoritas, preferências)
 ├── services/    cotacoes (fetch) e armazem (localStorage com JSON seguro)
@@ -52,7 +51,7 @@ react/src
 
 ## Comparação com a versão em JavaScript puro
 
-| Aspecto | JavaScript puro (raiz) | React (`react/`) |
+| Aspecto | JavaScript puro (`legacy/`) | React (raiz) |
 |---|---|---|
 | Atualizar a tela | `innerHTML`, `createElement` e `textContent` chamados à mão em cada evento | A interface é uma função do estado; o React atualiza o DOM |
 | Eventos | `addEventListener` ligado a ids do HTML | Props `onChange`/`onSubmit` no JSX |
@@ -62,9 +61,9 @@ react/src
 | Persistência | Chamadas diretas em `app.js` | Hook `useLocalStorage` sobre um `criarArmazem` equivalente |
 | Páginas | Uma só, âncoras `#` | Rotas com React Router |
 | Testes | Manuais no navegador | Vitest + Testing Library (jsdom): funções puras, serviços, hooks em StrictMode e o fluxo completo da `App` com fetch e storage injetados |
-| Publicação | Arquivos estáticos direto da raiz | Build do Vite publicado por GitHub Actions |
+| Publicação | Arquivos estáticos servidos diretamente, sem build | Build do Vite publicado por GitHub Actions |
 | Custo | Sem build nem dependências; um único `app.js` (~120 linhas, ~370 com histórico e favoritas) | Build e dependências (`react`, `react-router-dom`, `vite`); mais arquivos, cada um menor |
 
 ## Publicação (GitHub Pages)
 
-O workflow `.github/workflows/deploy-react.yml` roda os testes, gera `react/dist` e publica. Para ativar: **Settings → Pages → Source: GitHub Actions**. Com isso, a raiz do site passa a ser a versão React. O build usa `base: './'` e `HashRouter`, então funciona em qualquer subcaminho do Pages.
+O workflow `.github/workflows/deploy-react.yml` roda os testes, gera `dist` e publica. O Pages do repositório está configurado em **Settings → Pages → Source: GitHub Actions**, e a raiz do site é a versão React. O build usa `base: './'` e `HashRouter`, então funciona em qualquer subcaminho do Pages.

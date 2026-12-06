@@ -4,7 +4,7 @@
 
 Serviço web da disciplina **Programação para Web 1 (UTFPR)**: conversor com cotação viva, 100% front estático (HTML + CSS + JS puro, sem back-end próprio).
 
-> Projeto 1 (site pessoal) mora no repo **[portfolio](https://github.com/Gabriel-Baldo/portfolio)**. Este repo é **só o Projeto 2** + base do Projeto Final (refatoração React) — sem código do site pessoal aqui.
+> Projeto 1 (site pessoal) mora no repo **[portfolio](https://github.com/Gabriel-Baldo/portfolio)**. Esta pasta é **só o Projeto 2** — sem código do site pessoal aqui.
 >
 > Histórico: a Etapa 1 do site pessoal (HTML puro) foi versionada neste repo antes da separação — ver `git log` (commits até `e70bf0a`).
 
